@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>MMU Cyberjaya Waste Guide</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="bar">
+            <a class="logo" href="#home">♻ MMU Waste Guide</a>
+            <nav aria-label="Main">
+                <a href="#home" data-v="home">Search</a>
+                <a href="#locator" data-v="locator">Locator</a>
+                <a href="#about" data-v="about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="view">
+        <div class="hero">
+            <div class="wrap">
+                <h1>What are you throwing away?</h1>
+                <p>Type an item to see which bin it belongs in and how to dispose of it at MMU Cyberjaya.</p>
+                <form class="search" id="sform" role="search">
+                    <input id="q" type="search" list="sug" placeholder="Plastic bottle, battery, food scraps…" aria-label="Waste item" autocomplete="off">
+                    <datalist id="sug"></datalist>
+                    <button class="btn" type="submit">Sort it</button>
+                </form>
+                <div class="chips" id="chips" aria-label="Common items"></div>
+            </div>
+        </div>
+
+        <div class="wrap">
+            <div id="results" aria-live="polite"></div>
+            <div class="section">
+                <h2>Four bins, four rules</h2>
+                <p class="sub">Pick a waste type to see where to find a matching bin on campus.</p>
+                <div class="bins" id="bins"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="locator" class="view">
+        <div class="pad">
+            <h1>Find a bin</h1>
+            <p class="sub">Filter by waste type, then select a pin or a location in the list.</p>
+            <div class="chips" id="filters" role="group" aria-label="Filter by waste type"></div>
+            <p><button class="btn alt" id="gps" type="button">Use my location</button></p>
+            <div id="toast" class="note" aria-live="polite"></div>
+            <div class="mapwrap">
+                <svg class="map" id="map" viewBox="0 0 600 380" role="img" aria-label="Schematic map of sample bin locations"></svg>
+            </div>
+            <div class="split">
+                <div id="list"></div>
+                <div id="detail" class="card" aria-live="polite" style="--c:var(--ink);--t:var(--bg)">
+                    <div class="top">Details</div>
+                    <div class="body">Select a location to see details.</div>
+                </div>
+            </div>
+            <p class="note">The map is schematic and the locations are samples. Replace them with real campus bin data.</p>
+        </div>
+    </section>
+
+    <section id="about" class="view">
+        <div class="pad">
+            <h1>About this guide</h1>
+            <p class="sub">A student project to help people at MMU Cyberjaya sort waste correctly. This version uses sample data while the team collects verified waste information and real bin locations.</p>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
