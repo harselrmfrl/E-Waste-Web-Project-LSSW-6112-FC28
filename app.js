@@ -44,24 +44,29 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 /* ===== SEARCH ===== */
+
+function startsWord(text, part) { return (" " + text).indexOf(" " + part) >= 0;}
+function hasWord(text, word) { return new RegExp("\\b" + word + "(s|es)?\\b").test(text);}
+
 function score(it, q) {
     var n = norm(it.name);
-    if (n === q)
-        return 100;
-    var s = 0;
-    if (n.indexOf(q) >= 0 || q.indexOf(n) >= 0)
-        s = 80;
-    it.kw.forEach(function (k) { k = norm(k); if (k === q)
-        s = Math.max(s, 90);
-    else if (k.length > 2 && (k.indexOf(q) >= 0 || q.indexOf(k) >= 0))
-        s = Math.max(s, 60); });
+    if (n === q) return 100;
+    var s = startsWord(n, q) || hasWord(q, n) ? 80 : 0;
+    it.kw.forEach(function (k) {
+        k = norm(k);
+        if (k === q) s = Math.max(s, 90);
+        else if (startsWord(k, q) || hasWord(q, k)) s = Math.max(s, 60);
+    });
     if (!s) {
-        q.split(" ").filter(function (x) { return x.length > 2; }).forEach(function (x) { if (n.indexOf(x) >= 0)
-            s = Math.max(s, 40); it.kw.forEach(function (k) { if (norm(k).indexOf(x) >= 0)
-            s = Math.max(s, 30); }); });
+        q.split(" ").filter(function (x) { return x.length > 2; }).forEach(function (x) {
+            x = x.replace(/s$/, ""); // so "bottles" finds "bottle"
+            if (startsWord(n, x)) s = Math.max(s, 40);
+            it.kw.forEach(function (k) { if (startsWord(norm(k), x)) s = Math.max(s, 30); });
+        });
     }
     return s;
 }
+
 function runSearch(raw) {
     var q = norm(raw), out = $("results");
     if (!q) {
