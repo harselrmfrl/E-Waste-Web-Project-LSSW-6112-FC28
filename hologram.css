@@ -1,0 +1,26 @@
+/* ===== hologram.css: small hologram at the lower right of the hero ===== */
+.hero .wrap { position: relative; }
+.holo {
+  position: absolute; right: 16px; bottom: -24px; width: 290px;
+  padding: 0; border: 1px solid rgb(255 255 255 / .2); border-radius: 22px;
+  background: linear-gradient(#173f4c, #0b2530);
+  color: #fff; font: 700 .95rem "DM Sans", sans-serif; cursor: pointer;
+  overflow: hidden; box-shadow: 0 24px 50px -24px #000c;
+}
+.holo canvas { display: block; width: 100%; height: 320px; }
+.holo span { display: block; padding: 0 12px 14px; }
+.holo small { display: block; font-weight: 400; opacity: .7; }
+
+/* Smaller screens: move it under the search chips */
+@media (max-width: 1039px) {
+  .holo { position: relative; right: auto; bottom: auto; display: block; margin: 28px auto 0; max-width: 100%; }
+}
+
+/* modern controls */
+.holo { cursor: default; text-align: center; background: radial-gradient(circle at 50% 35%, #1d5266, #07161f 75%); border-radius: 28px; }
+.holo canvas { cursor: grab; touch-action: pan-y; }
+.holo canvas:active { cursor: grabbing; }
+.holo nav { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 0 0 14px; background: none; }
+.holo nav button { width: 30px; height: 30px; border: 0; border-radius: 99px; background: #ffffff1f; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.holo nav .dot { width: 8px; height: 8px; padding: 0; background: #ffffff55; transition: width .25s; }
+.holo nav .dot[aria-pressed="true"] { width: 24px; background: #d5f55c; }
