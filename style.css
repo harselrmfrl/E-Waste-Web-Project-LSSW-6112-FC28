@@ -515,3 +515,4 @@ svg.map {
 @media (prefers-reduced-motion: reduce) {
     .hero, .fx span {animation: none;}
 }
+
