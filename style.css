@@ -435,3 +435,43 @@ svg.map {
     min-height: 1.4em;
     margin: 8px 0;
 }
+
+/* Quiz */
+#quiz .empty {
+    max-width: 640px;
+    margin: 0px auto;
+    padding: 32px 24px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 20px 40px -24px rgb(0 0 0 / .35);
+}
+#qitem {
+    font-size: clamp(2rem, 6vw, 3rem);
+    margin-bottom: 24px;
+}
+#qopts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+#qopts .chip{
+    padding: 22px 10px;
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+#qopts .chip:hover {
+    border-color: var(--ink);
+    background: var(--lime);
+    color: #12322a;
+}
+#qsmg {
+    min-height: 3.2em;
+    margin: 20px 0 8px;
+}
+#qscore {
+    font-weight: 700;
+}
