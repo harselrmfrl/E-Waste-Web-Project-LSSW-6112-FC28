@@ -29,7 +29,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&
 function norm(s) { return s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
 function cv(k) { return "--c:" + CATS[k].c + ";--t:" + CATS[k].t; }
 /* ===== VIEWS ===== */
-var VIEWS = ["home", "locator", "about"];
+var VIEWS = ["home", "locator", "quiz", "about"];
 function route() {
     var h = (location.hash || "#home").slice(1);
     if (VIEWS.indexOf(h) < 0)
@@ -146,6 +146,40 @@ $("gps").addEventListener("click", function () {
             t.textContent = "No matching bin found.";
     }, function () { t.textContent = "We could not get your location. Use the filters and list to browse instead."; }, { timeout: 8000 });
 });
+/* Quiz */
+var current, right = 0, total = 0, answered = false;
+
+function newQuestion() {
+    var next;
+    do{
+        next = ITEMS[Math.floor(Math.random()* ITEMS.length)];
+    } while (next === current); //Different Item twice in a row - Alvin
+    current = next
+    answered = false
+    $("qitem").textContent = current.name;
+    $("qmsg").textContent = "";
+    $("qopts").innerHTML = Object.keys(CATS).map(function (k){
+        return '<button class="chip" type="button" data-a="' + k + '">' + CATS[k].e + '' + k + '</button>';    
+    }).join("");
+}
+
+$("qopts").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-a]");
+    if (!b || answered) return; // only one answer per item
+    answered = true;
+    total++;
+    if (b.dataset.a === current.cat) {
+        right++;
+        $("qmsg").textContent = "Correct!" + current.how;
+    } else {
+        $("qmsg").textContent = "It goes in" + current.cat + ". " + current.how;
+    }
+    $("qscore").textContent = "Score:" + right+ "/" + total;
+});
+
+$("qnext").addEventListener("Click", newQuestion);
+newQuestion();
+
 /* ===== INIT ===== */
 $("bins").innerHTML = Object.keys(CATS).map(function (k) { return '<button class="bin" style="' + cv(k) + '" data-bin="' + k + '"><span class="e">' + CATS[k].e + '</span><b>' + k + '</b>' + CATS[k].d + '</button>'; }).join("");
 $("bins").addEventListener("click", function (e) { var b = e.target.closest("[data-bin]"); if (b) {
