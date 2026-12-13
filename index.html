@@ -14,6 +14,7 @@
             <nav aria-label="Main">
                 <a href="#home" data-v="home">Search</a>
                 <a href="#locator" data-v="locator">Locator</a>
+                <a href="#quiz" data-v="quiz">Quiz</a> <!--Added By Alvin Fun Feature-->
                 <a href="#about" data-v="about">About</a>
             </nav>
         </div>
@@ -63,6 +64,21 @@
             <p class="note">The map is schematic and the locations are samples. Replace them with real campus bin data.</p>
         </div>
     </section>
+
+    <section id="quiz" class="view">
+        <div class="pad">
+            <h1>Sorting quiz</h1>
+            <p class="sub">Which bin does this item go in?</p>
+            <div class="empty">
+                <h2 id="qitem"></h2>
+                <div class="chips" id="qopts"></div>
+                <p id="qmsg" aria-live="polite"></p>
+                <p id="qscore">Score: 0 / 0</p>
+                <button class="btn" id="qnext" type="button">Next item</button>
+            </div>
+        </div>
+    </section>
+    
 
     <section id="about" class="view">
         <div class="pad">
