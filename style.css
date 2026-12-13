@@ -475,3 +475,43 @@ svg.map {
 #qscore {
     font-weight: 700;
 }
+
+/* Hero Effects */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #08372b, #0e5a47, #12706a, #0e5a47);
+    background-size: 300% 300%;
+    animation: glow 12s ease infinite;
+}
+
+.hero .wrap {position: relative; z-index: 1;}
+.fx {position: absolute; inset: 0; pointer-events: none;}
+.fx span{
+    position: absolute;
+    bottom: -60px;
+    font-size: 2.4rem;
+    opacity: 0;
+    animation: rise 14s linear infinite;
+}
+
+.fx span:nth-child(1) {left: 8%; }
+.fx span:nth-child(2) {left: 28%; animation-delay: 5s;}
+.fx span:nth-child(3) {left: 52%; animation-delay: 9s;}
+.fx span:nth-child(4) {left: 66%; animation-delay: 2s;}
+.fx span:nth-child(5) {left: 80%; animation-delay: 7s;}
+.fx span:nth-child(6) {left: 92%; animation-delay: 11s;}
+
+@keyframes glow{
+    0%, 100% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+}
+
+@keyframes rise {
+    0% {transform : translateY(0) rotate(0); opacity: 0;}
+    15%, 75% {opacity: .35;}
+    100% {transform: translateY(-520px) rotate(200deg); opacity: 0;}
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero, .fx span {animation: none;}
+}
