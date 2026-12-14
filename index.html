@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="hologram.css">
     <link rel="stylesheet" href="menu.css">
     <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="stats.css">
 </head>
 <body>
     <header>
@@ -19,6 +20,7 @@
                 <a href="#home" data-v="home">Search</a>
                 <a href="#locator" data-v="locator">Locator</a>
                 <a href="#quiz" data-v="quiz">Quiz</a> <!--Added By Alvin Fun Feature-->
+                <a href="#faq" data-v="faq">FAQ</a>
                 <a href="#about" data-v="about">About</a>
             </nav>
         </div>
@@ -48,6 +50,37 @@
                     <h2>Four bins, four rules</h2>
                     <p class="sub">Pick a waste type to see where to find a matching bin on campus.</p>
                     <div class="bins" id="bins"></div>
+                </div>
+                <div class="section" id="impact">
+                    <h2>The impact of e-waste</h2>
+                    <p class="sub">Old electronics can hold hazardous substances as well as valuable materials. Sorting and recycling them responsibly helps protect people, nature and resources.</p>
+                    <div class="stats">
+                        <article class="stat">
+                            <span class="tag">2022 data</span>
+                            <p class="num"><span data-count="62" data-dp="0">62</span></p>
+                            <p class="unit">million tonnes</p>
+                            <p>E-waste generated around the world.</p>
+                        </article>
+                        <article class="stat">
+                            <span class="tag">2022 data</span>
+                            <p class="num"><span data-count="22.3" data-dp="1">22.3</span>%</p>
+                            <p class="unit">of global e-waste</p>
+                            <p>Documented as formally collected and recycled.</p>
+                        </article>
+                        <article class="stat">
+                            <span class="tag">2022 data</span>
+                            <p class="num"><span data-count="13.8" data-dp="1">13.8</span></p>
+                            <p class="unit">million tonnes</p>
+                            <p>Global e-waste documented as formally collected and recycled.</p>
+                        </article>
+                        <article class="stat proj">
+                            <span class="tag">2030 projection</span>
+                            <p class="num"><span data-count="82" data-dp="0">82</span></p>
+                            <p class="unit">million tonnes</p>
+                            <p>Global e-waste expected to be generated in 2030.</p>
+                        </article>
+                    </div>
+                    <p class="note">Global figures, not live data. Source: <a href="https://ewastemonitor.info/the-global-e-waste-monitor-2024/" target="_blank" rel="noopener">The Global E-waste Monitor 2024</a>.</p>
                 </div>
             </div>
         </section>
@@ -87,6 +120,34 @@
             </div>
         </section>
 
+        <section id="faq" class="view">
+            <div class="pad">
+                <h1>Frequently asked questions</h1>
+                <h2>General questions</h2>
+                <details><summary>What is waste management?</summary><p>Waste management is the process of collecting, sorting, recycling, treating, and disposing of waste responsibly to reduce environmental pollution.</p></details>
+                <details><summary>Why is proper waste disposal important?</summary><p>Proper waste disposal helps prevent pollution, protect wildlife, conserve natural resources, and maintain a cleaner environment.</p></details>
+                <details><summary>What are the four main waste categories on this website?</summary><p>Our website organizes waste into four categories:</p><ul><li>Recyclable</li><li>Organic</li><li>General waste</li><li>E-waste</li></ul></details>
+                <details><summary>What happens if waste is disposed of incorrectly?</summary><p>Incorrect disposal can cause environmental pollution, harm wildlife, contaminate soil and water, and create health and safety risks.</p></details>
+                <h2>Recycling questions</h2>
+                <details><summary>What does recycling mean?</summary><p>Recycling is the process of converting used materials into new products instead of sending them directly to landfills.</p></details>
+                <details><summary>What materials can usually be recycled?</summary><p>Common recyclable materials include:</p><ul><li>Paper and cardboard</li><li>Certain plastic containers</li><li>Glass bottles and jars</li><li>Metal cans</li></ul><p>However, acceptance depends on local recycling facilities.</p></details>
+                <details><summary>Should I clean recyclable containers before recycling them?</summary><p>Yes. Empty and rinse containers to remove food and liquid residue. This helps prevent contamination.</p></details>
+                <details><summary>Can dirty or greasy materials be recycled?</summary><p>Some contaminated materials, such as heavily greasy cardboard or food-soiled packaging, may not be accepted by recycling facilities. Check local recycling guidelines.</p></details>
+                <h2>E-waste questions</h2>
+                <details><summary>What is e-waste?</summary><p>E-waste refers to discarded electrical and electronic equipment, such as computers, mobile phones, televisions, chargers, and batteries.</p></details>
+                <details><summary>Why is e-waste dangerous?</summary><p>Some electronic products contain hazardous substances that can harm people and the environment if improperly handled or disposed of.</p></details>
+                <details><summary>Can I throw old electronics into normal rubbish bins?</summary><p>No. Electronic devices should be separated and sent to appropriate e-waste collection or recycling facilities.</p></details>
+                <details><summary>Where can I dispose of my old electronics?</summary><p>You can use our Locator feature to find suitable collection points. Always check whether the facility accepts your particular item before visiting.</p></details>
+                <details><summary>Can broken electronics still be recycled?</summary><p>Yes. Broken electronic devices may still contain valuable recyclable materials and should be sent to appropriate e-waste facilities.</p></details>
+                <details><summary>What should I do with old batteries?</summary><p>Keep batteries separate from ordinary waste and take them to an appropriate battery collection point. Avoid damaging, crushing, or puncturing them.</p></details>
+                <h2>Website questions</h2>
+                <details><summary>How do I find the correct waste category?</summary><p>Use the Search feature to look up an item and find its recommended waste category.</p></details>
+                <details><summary>How does the Locator feature work?</summary><p>The Locator helps users identify waste disposal or recycling locations. Check the facility’s accepted materials before making a visit.</p></details>
+                <details><summary>Is the website free to use?</summary><p>Yes. The MMU Waste Guide is free to access.</p></details>
+                <details><summary>Who is this website designed for?</summary><p>The website is designed to help MMU students, staff, and the wider community understand waste separation and responsible disposal.</p></details>
+            </div>
+        </section>
+
         <section id="about" class="view">
             <div class="pad">
                 <h1>About this guide</h1>
@@ -95,9 +156,14 @@
         </section>
     </main>
 
+    <footer class="foot">
+        <p>MMU Waste Guide · Follow us on <a href="https://www.instagram.com/mmu_wastelocator/" target="_blank" rel="noopener">Instagram @mmu_wastelocator</a></p>
+    </footer>
+
     <script src="app.js"></script>
     <script src="horizon.js"></script>
     <script src="hologram.js"></script>
     <script src="menu.js"></script>
+    <script src="stats.js"></script>
 </body>
 </html>
