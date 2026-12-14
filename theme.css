@@ -59,3 +59,9 @@ header nav a[aria-current="true"] { color: var(--bg); }
 
 /* no gap at the top: the hero sits behind the floating menu */
 #home .hero { margin-top: calc(-1 * var(--head, 78px)); padding-top: calc(var(--head, 78px) + 32px); min-height: 100vh; min-height: 100svh; }
+/* soft fade from the hero into the page */
+#home .hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 200px; z-index: 1; pointer-events: none;
+  background: linear-gradient(transparent, var(--bg));
+}
