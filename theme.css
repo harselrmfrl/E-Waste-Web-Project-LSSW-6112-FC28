@@ -1,0 +1,44 @@
+/* ===== theme.css: nature + campus colours, one-page layout. Load LAST ===== */
+:root {
+    --ink: #40534D; --bg: #FDF1DB; --surface: #fffaf0; --line: #CFC49D; --muted: #4d6a54;
+    --lime: #CFC49D; --land: #dde0c4; --road: #FDF1DB; --lake: #a6c6dc;
+    --btn: #174A78; --btntx: #fff;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --ink: #FDF1DB; --bg: #1f2a27; --surface: #2b3a35; --line: #40534D; --muted: #CFC49D;
+        --land: #33463c; --road: #597B60; --lake: #174A78; --btn: #CFC49D; --btntx: #1f2a27;
+    }
+}
+
+/* one page: every section shows, and the navbar scrolls to it */
+html { scroll-behavior: smooth; }
+.view { display: block; scroll-margin-top: 90px; }
+#home { scroll-margin-top: 120px; }
+#locator, #quiz { border-bottom: 2px solid var(--line); }
+#about { padding-bottom: 80px; }
+
+h1, h2, .logo { color: var(--btn); }
+.hero h1 { color: #FDF1DB; }
+.hero { color: #FDF1DB; background: linear-gradient(120deg, #40534D, #597B60 45%, #174A78); background-size: 200% 200%; }
+.hero::before { background: radial-gradient(420px circle at var(--mx, 70%) var(--my, 30%), rgb(253 241 219 / .22), transparent 70%); }
+.search { background: #FDF1DB; }
+.search .btn { background: #174A78; color: #fff; }
+.hero .chip:hover { background: #CFC49D; border-color: #CFC49D; color: #2b3a35; }
+.haz { background: #D94B4B; }
+.holo { background: radial-gradient(circle at 50% 35%, #2878B5, #174A78 45%, #1f2a27); }
+.holo nav .dot[aria-pressed="true"] { background: #CFC49D; }
+
+/* map pins */
+.pin path { fill: #174A78; stroke: #FDF1DB; }
+.pin text[font-weight="800"] { fill: #FDF1DB; }
+.loc[aria-pressed="true"] { color: #2b3a35; }
+
+/* fixes the misspelt #qsmg rule */
+#qmsg { min-height: 3.2em; margin: 20px 0 8px; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* highlighted menu link */
+header nav a[aria-current="true"] { color: var(--bg); }
+.pill { background: var(--btn); }
