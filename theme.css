@@ -42,3 +42,20 @@ h1, h2, .logo { color: var(--btn); }
 /* highlighted menu link */
 header nav a[aria-current="true"] { color: var(--bg); }
 .pill { background: var(--btn); }
+
+/* opening section fills the screen (below the menu) */
+.hero { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); display: flex; flex-direction: column; justify-content: center; border-radius: 0; }
+.hero > .wrap { width: 100%; }
+
+/* FAQ */
+#faq { border-bottom: 2px solid var(--line); }
+#faq .pad h2 { font-size: 1.4rem; margin: 28px 0 12px; }
+#faq details { background: var(--surface); border: 2px solid var(--line); border-radius: 14px; margin-bottom: 8px; padding: 0 16px; }
+#faq summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+#faq details[open] { border-color: var(--btn); }
+#faq details p, #faq details ul { margin: 0 0 12px; max-width: 70ch; }
+
+@media (max-width: 420px) { header nav a { padding: 6px 7px; font-size: .8rem; } }
+
+/* no gap at the top: the hero sits behind the floating menu */
+#home .hero { margin-top: calc(-1 * var(--head, 78px)); padding-top: calc(var(--head, 78px) + 32px); min-height: 100vh; min-height: 100svh; }
