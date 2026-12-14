@@ -28,21 +28,22 @@ var $ = function (i) { return document.getElementById(i); };
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 function norm(s) { return s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
 function cv(k) { return "--c:" + CATS[k].c + ";--t:" + CATS[k].t; }
-/* ===== VIEWS ===== */
-var VIEWS = ["home", "locator", "quiz", "about"];
-function route() {
-    var h = (location.hash || "#home").slice(1);
-    if (VIEWS.indexOf(h) < 0)
-        h = "home";
-    VIEWS.forEach(function (v) { $(v).classList.toggle("on", v === h); });
-    document.querySelectorAll("nav a").forEach(function (a) { if (a.dataset.v === h)
-        a.setAttribute("aria-current", "page");
-    else
-        a.removeAttribute("aria-current"); });
-    document.title = (h === "home" ? "" : h[0].toUpperCase() + h.slice(1) + " · ") + "MMU Cyberjaya Waste Guide";
-    window.scrollTo(0, 0);
-}
-window.addEventListener("hashchange", route);
+
+/* ===== VIEWS ===== */ 
+// var VIEWS = ["home", "locator", "quiz", "about"]; -- Bug
+// function route() {
+//     var h = (location.hash || "#home").slice(1);
+//     if (VIEWS.indexOf(h) < 0)
+//         h = "home";
+//     VIEWS.forEach(function (v) { $(v).classList.toggle("on", v === h); });
+//     document.querySelectorAll("nav a").forEach(function (a) { if (a.dataset.v === h)
+//         a.setAttribute("aria-current", "page");
+//     else
+//         a.removeAttribute("aria-current"); });
+//     document.title = (h === "home" ? "" : h[0].toUpperCase() + h.slice(1) + " · ") + "MMU Cyberjaya Waste Guide";
+//     window.scrollTo(0, 0);
+// }
+// window.addEventListener("hashchange", route);
 /* ===== SEARCH ===== */
 
 function startsWord(text, part) { return (" " + text).indexOf(" " + part) >= 0;}
@@ -177,7 +178,8 @@ $("qopts").addEventListener("click", function (e) {
     $("qscore").textContent = "Score:" + right+ "/" + total;
 });
 
-$("qnext").addEventListener("Click", newQuestion);
+// $("qnext").addEventListener("Click", newQuestion); -- Bug
+$("qnext").addEventListener("click", newQuestion);
 newQuestion();
 
 /* ===== INIT ===== */
@@ -193,4 +195,4 @@ $("chips").addEventListener("click", function (e) { var b = e.target.closest("[d
     runSearch(b.dataset.q);
 } });
 renderLoc();
-route();
+// route();
