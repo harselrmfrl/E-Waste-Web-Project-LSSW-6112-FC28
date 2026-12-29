@@ -29,22 +29,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&
 function norm(s) { return s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
 function cv(k) { return "--c:" + CATS[k].c + ";--t:" + CATS[k].t; }
 
-/* ===== VIEWS ===== */ 
-// var VIEWS = ["home", "locator", "quiz", "about"]; -- Bug
-// function route() {
-//     var h = (location.hash || "#home").slice(1);
-//     if (VIEWS.indexOf(h) < 0)
-//         h = "home";
-//     VIEWS.forEach(function (v) { $(v).classList.toggle("on", v === h); });
-//     document.querySelectorAll("nav a").forEach(function (a) { if (a.dataset.v === h)
-//         a.setAttribute("aria-current", "page");
-//     else
-//         a.removeAttribute("aria-current"); });
-//     document.title = (h === "home" ? "" : h[0].toUpperCase() + h.slice(1) + " · ") + "MMU Cyberjaya Waste Guide";
-//     window.scrollTo(0, 0);
-// }
-// window.addEventListener("hashchange", route);
-/* ===== SEARCH ===== */
+
 
 function startsWord(text, part) { return (" " + text).indexOf(" " + part) >= 0;}
 function hasWord(text, word) { return new RegExp("\\b" + word + "(s|es)?\\b").test(text);}
